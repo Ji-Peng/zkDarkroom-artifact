@@ -1,0 +1,387 @@
+% !TeX program = pdflatex
+% Standalone reproduced-results document for the zkDarkroom artifact.
+% Float counter assignments mirror repro/latex/paper_map.toml (the source of truth).
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setlength{\headheight}{15.5pt}
+
+\usepackage{mathtools}
+\usepackage{xspace}
+\usepackage{tabularray}
+\usepackage{tikz}
+
+\newcommand{\sys}{\textsc{zkDarkroom}\xspace}
+\DeclareRobustCommand{\gen}[1]{\ifcsname gen@#1\endcsname\csname gen@#1\endcsname\else\ifmmode\text{\textbf{??}}\else\textbf{??}\fi\fi}
+\providecommand{\gval}[2]{\ifcsname gen@#1\endcsname\csname gen@#1\endcsname\else #2\fi}
+
+\input{../../results/generated/numbers.tex}
+
+\begin{document}
+
+\title{Reproduced results}
+\maketitle
+
+{\emergencystretch=1.5em
+This standalone document is generated from the CSV files under \path{results/} via \path{results/generated/numbers.tex}, with float numbers matching the paper (\path{repro/latex/paper_map.toml}). Run \texttt{bash} \path{repro/run_all.sh} \texttt{-{}-from-reference} to regenerate the numbers and build \path{results/paper-results.pdf}, or \texttt{bash} \path{repro/run_all.sh} \texttt{-{}-pdf} to rebuild only the PDF.\par}
+
+% Table 1 (source: repro/latex/paper_map.toml -> tables."tab:headline" = 1)
+\setcounter{table}{0}
+\begin{table*}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Measured \sys results ($30\,\text{MP}$) and baselines (sizes per row).},
+    label = {tab:headline},
+    remark{Note} = {PQ = post-quantum. \textsuperscript{a}$4$-core A35 board ($1.104\,\text{GHz}$; low-mem \gen{cam-a35-lowmem-30mp-heap}\,\text{MiB}). \textsuperscript{b}$8$-core Zen~5 AVX-512; Hops~2--3 show $3$-hop proof and Wasm 1T/8W (native 1T \gen{verif-3hop-native-30mp}\,\text{s}). \textsuperscript{c}$1\,\text{MP}$ ($1$ rep), Zen~5. \textsuperscript{d}$1$-hop $4\text{K}$; no $12/30\,\text{MP}$ or chaining. \textsuperscript{e}Author-reported ($4$-core AWS Xeon, designated verifier; traffic at $2.19\,\text{MP}$).},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.58,l] X[1.82,l] X[0.4,c] X[0.88,r] X[1.04,r] X[1.2,r] X[1.38,r]},
+    colsep = 2.8pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    System (Size) & Pipeline Scope & PQ & Prove (s) & Peak RAM & Proof / Traffic & Verify \\
+    \sys (Hop~0, $30\,\text{MP}$)\textsuperscript{a} & Pre-ISP $14$-bit Bayer & Yes & \gen{cam-a35-30mp-time} & \gen{cam-a35-30mp-heap}\,\text{MiB} & \gen{size-camera-kb}\,\text{KB} & \gen{verif-cam-ms}\,\text{ms} \\
+    \sys (Hop~1, $30\,\text{MP}$)\textsuperscript{b} & RAW dev.\ + uplink DCT & Yes & \gen{hop1-prove-30mp-time} & \gen{hop1-rss-30mp}\,\text{GiB} & \gen{hop1-hdr-bytes}\,\text{KB} & -- \\
+    \sys (Hops~2--3, $30\,\text{MP}$)\textsuperscript{b} & DCT edit + tail publish & Yes & \gen{hop23-prove-30mp-time} & \gen{hop23-rss-30mp}\,\text{GiB} & \gen{proof-size-3hop-30mp}\,\text{KB} & \gen{verif-3hop-wasm-30mp}/\gen{verif-3hop-wasm-8w-30mp}\,\text{s} \\
+    Jolt-ZK ($1\,\text{MP}$)\textsuperscript{c} & RAW dev.\ + crop & No & \gen{bl-jolt-dng-1mp-time} & \gen{bl-jolt-dng-1mp-rss}\,\text{GiB} & \gen{bl-jolt-dng-1mp-proof}\,\text{KB} & \gen{bl-jolt-dng-1mp-verify}\,\text{s} \\
+    VIMz ($8.3\,\text{MP}$)\textsuperscript{d} & $8$-bit crop ($1$ hop) & No & \gen{bl-vimz-crop-4k-time} & \gen{bl-vimz-crop-4k-rss}\,\text{GiB} & \gen{bl-vimz-crop-4k-proof}\,\text{KB} & \gen{bl-vimz-crop-4k-verify}\,\text{s} \\
+    ZK-JPEG ($10.0\,\text{MP}$)\textsuperscript{e} & $8$-bit RGB $\to$ JPEG & No & \gen{bl-zkjpeg-jpeg-10mp-time} & \gen{bl-zkjpeg-jpeg-10mp-rss}\,\text{GiB} & \gen{bl-zkjpeg-jpeg-2mp-traffic}\,\text{GB} & Designated \\
+  \end{talltblr}
+\end{table*}
+
+% Table 2 (source: repro/latex/paper_map.toml -> tables."tab:params" = 2)
+\setcounter{table}{1}
+\begin{table}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Concrete lattice parameters and Core-SVP hardness.},
+    label = {tab:params},
+    remark{Note} = {$q = 2^{64}-2^{32}-31$, $d = 64$; $12/30\,\text{MP}$. \textsuperscript{a}$\ge 500$ to $937{,}354$ root budget; 2-sided $\mathbf{A}_0$ ($320\text{--}332$) only outside camera. \textsuperscript{b}Out $\mathbf{A}_h$ 2-sided on response segments ($543/505$ Hop~1, $624/580$ crop or $505$ full Hop~2); in $\mathbf{A}_h$ 1-sided ($\ge 896$), $[\mathbf{B}_h\mid\cdot]$ 2-sided ($\ge 736$).},
+  ]{
+    width = \linewidth,
+    colspec = {X[1.6,l] X[1.65,c] X[0.98,c] X[1.02,r]},
+    colsep = 2.6pt,
+    rowsep = 0.3pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Instance & Ranks & Binding & $\beta_{\mathrm{SVP}}$ \\
+    Camera $u_0$\textsuperscript{a} & $(12, 5)$ & 1-sided & $\ge \gval{msis-cam-min}{553}$ \\
+    Hop $u_h$ (out / in)\textsuperscript{b} & $(12, 6)$ & 2-s / 1-s & $\ge \gval{msis-hop-out-min}{505} / \gval{msis-hop-in-min}{736}$ \\
+    Internal root & $(15\text{--}18, 6)$ & 2-sided & $\ge \gval{msis-int-min}{509}$ \\
+    Tower $\mathbf{u}_{\mathrm{JL}}$ & $4$ & 2-sided & $\ge \gval{msis-jl-min}{576}$ \\
+    Hop Folds $1\text{--}6$ & $(11\text{--}19, 4\text{--}7)$ & 2-sided & $\ge \gval{msis-fold-min}{500}$ \\
+    Folded / Tail term. & $(26/28, 17)$ & 2-sided & $\ge \gval{msis-fterm-min}{501}$ \\
+    Tail Folds $6, 7$ & $(15, 5),(13, 8)$ & 2-sided & $\ge \gval{msis-tfold-min}{504}$ \\
+  \end{talltblr}
+\end{table}
+
+% Table 3 (source: repro/latex/paper_map.toml -> tables."tab:perf" = 3)
+\setcounter{table}{2}
+\begin{table*}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Per-hop proving time, peak memory, and verification time at $12$ and $30\,\text{MP}$.},
+    label = {tab:perf},
+    remark{Note} = {\textsuperscript{a}Board $4$-core A35 ($1.104\,\text{GHz}$, frame-buffer; heap shown, RSS \gen{cam-a35-12mp-rss}/\gen{cam-a35-30mp-rss}\,\text{MiB}). \textsuperscript{b}Full chain-benchmark median; includes its software reference commit path (not the device signer) and Hop~$1$ output phase. \textsuperscript{c}Proj.\ from N1 ($12\,\text{MP}$ [\gen{chain-m4pro-prove-time-12mp-lo}--\gen{chain-m4pro-prove-time-12mp-hi}]\,\text{s}, 1T [\gen{chain-m4pro-verify1-time-12mp-lo}--\gen{chain-m4pro-verify1-time-12mp-hi}]\,\text{s}; $30\,\text{MP}$ [\gen{chain-m4pro-prove-time-30mp-lo}--\gen{chain-m4pro-prove-time-30mp-hi}]\,\text{s}, 1T [\gen{chain-m4pro-verify1-time-30mp-lo}--\gen{chain-m4pro-verify1-time-30mp-hi}]\,\text{s}; RAM est.). \textsuperscript{d}Measured on Apple M4 Pro at commit \texttt{5c3c0e7} ($8$ P-cores, 1T verify only). \textsuperscript{e}Chromium Wasm SIMD128 (portable AES), 1T/8W; Node 1T RSS.},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.1,l] X[0.65,c] X[0.82,r] X[0.82,r] X[0.78,r] X[0.78,r] X[0.88,r] X[1.06,r] X[1.68,r]},
+    colsep = 3pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Tier / Platform & Size & Hop 0 (s) & Hop 1 (s) & Hop 2 (s) & Hop 3 (s) & Total (s)\textsuperscript{b} & Peak RAM & Verify 1T/MT (s) \\
+    Cortex-A35 (board)\textsuperscript{a} & $12\,\text{MP}$ & \gen{cam-a35-12mp-time} & -- & -- & -- & -- & \gen{cam-a35-12mp-heap}\,\text{MiB} & \gen{verif-cam-ms}\,\text{ms} \\
+    Cortex-A35 (board)\textsuperscript{a} & $30\,\text{MP}$ & \gen{cam-a35-30mp-time} & -- & -- & -- & -- & \gen{cam-a35-30mp-heap}\,\text{MiB} & \gen{verif-cam-ms}\,\text{ms} \\
+    Zen~5 AVX-512 (8C/16T) & $12\,\text{MP}$ & -- & \gen{chain-avx512-hop1-time-12mp} & \gen{chain-avx512-hop2-time-12mp} & \gen{chain-avx512-hop3-time-12mp} & \gen{chain-avx512-prove-time-12mp} & \gen{chain-avx512-prove-rss-12mp}\,\text{GiB} & \gen{chain-avx512-verify1-time-12mp} / \gen{chain-avx512-verifymt-time-12mp} \\
+    Zen~5 AVX-512 (8C/16T) & $30\,\text{MP}$ & -- & \gen{chain-avx512-hop1-time-30mp} & \gen{chain-avx512-hop2-time-30mp} & \gen{chain-avx512-hop3-time-30mp} & \gen{chain-avx512-prove-time-30mp} & \gen{chain-avx512-prove-rss-30mp}\,\text{GiB} & \gen{chain-avx512-verify1-time-30mp} / \gen{chain-avx512-verifymt-time-30mp} \\
+    Zen~3 AVX2 (8C/16T) & $12\,\text{MP}$ & -- & \gen{chain-zen3-hop1-time-12mp} & \gen{chain-zen3-hop2-time-12mp} & \gen{chain-zen3-hop3-time-12mp} & \gen{chain-zen3-prove-time-12mp} & \gen{chain-zen3-prove-rss-12mp}\,\text{GiB} & \gen{chain-zen3-verify1-time-12mp} / \gen{chain-zen3-verifymt-time-12mp} \\
+    Zen~3 AVX2 (8C/16T) & $30\,\text{MP}$ & -- & \gen{chain-zen3-hop1-time-30mp} & \gen{chain-zen3-hop2-time-30mp} & \gen{chain-zen3-hop3-time-30mp} & \gen{chain-zen3-prove-time-30mp} & \gen{chain-zen3-prove-rss-30mp}\,\text{GiB} & \gen{chain-zen3-verify1-time-30mp} / \gen{chain-zen3-verifymt-time-30mp} \\
+    Neoverse-N1 (8C) & $12\,\text{MP}$ & -- & \gen{chain-arm-hop1-time-12mp} & \gen{chain-arm-hop2-time-12mp} & \gen{chain-arm-hop3-time-12mp} & \gen{chain-arm-prove-time-12mp} & \gen{chain-arm-prove-rss-12mp}\,\text{GiB} & \gen{chain-arm-verify1-time-12mp} / \gen{chain-arm-verifymt-time-12mp} \\
+    Neoverse-N1 (8C) & $30\,\text{MP}$ & -- & \gen{chain-arm-hop1-time-30mp} & \gen{chain-arm-hop2-time-30mp} & \gen{chain-arm-hop3-time-30mp} & \gen{chain-arm-prove-time-30mp} & \gen{chain-arm-prove-rss-30mp}\,\text{GiB} & \gen{chain-arm-verify1-time-30mp} / \gen{chain-arm-verifymt-time-30mp} \\
+    Apple M4 Pro (proj.)\textsuperscript{c} & $12\,\text{MP}$ & -- & \gen{chain-m4pro-hop1-time-12mp} & \gen{chain-m4pro-hop2-time-12mp} & \gen{chain-m4pro-hop3-time-12mp} & \gen{chain-m4pro-prove-time-12mp} & \gen{chain-m4pro-prove-rss-12mp}\,\text{GiB} & \gen{chain-m4pro-verify1-time-12mp} / \gen{chain-m4pro-verifymt-time-12mp} \\
+    Apple M4 Pro (proj.)\textsuperscript{c} & $30\,\text{MP}$ & -- & \gen{chain-m4pro-hop1-time-30mp} & \gen{chain-m4pro-hop2-time-30mp} & \gen{chain-m4pro-hop3-time-30mp} & \gen{chain-m4pro-prove-time-30mp} & \gen{chain-m4pro-prove-rss-30mp}\,\text{GiB} & \gen{chain-m4pro-verify1-time-30mp} / \gen{chain-m4pro-verifymt-time-30mp} \\
+    Apple M4 Pro (meas.)\textsuperscript{d} & $12\,\text{MP}$ & -- & \gen{chain-m4pro-measured-hop1-time-12mp} & \gen{chain-m4pro-measured-hop2-time-12mp} & \gen{chain-m4pro-measured-hop3-time-12mp} & \gen{chain-m4pro-measured-prove-time-12mp} & \gen{chain-m4pro-measured-prove-rss-12mp}\,\text{GiB} & \gen{chain-m4pro-measured-verify1-time-12mp} / -- \\
+    Apple M4 Pro (meas.)\textsuperscript{d} & $30\,\text{MP}$ & -- & \gen{chain-m4pro-measured-hop1-time-30mp} & \gen{chain-m4pro-measured-hop2-time-30mp} & \gen{chain-m4pro-measured-hop3-time-30mp} & \gen{chain-m4pro-measured-prove-time-30mp} & \gen{chain-m4pro-measured-prove-rss-30mp}\,\text{GiB} & \gen{chain-m4pro-measured-verify1-time-30mp} / -- \\
+    Browser Wasm (1T/8W)\textsuperscript{e} & $12\,\text{MP}$ & -- & -- & -- & -- & -- & \gen{verif-3hop-wasm-rss-12mp}\,\text{MiB} & \gen{verif-3hop-wasm-12mp} / \gen{verif-3hop-wasm-8w-12mp} \\
+    Browser Wasm (1T/8W)\textsuperscript{e} & $30\,\text{MP}$ & -- & -- & -- & -- & -- & \gen{verif-3hop-wasm-rss-30mp}\,\text{MiB} & \gen{verif-3hop-wasm-30mp} / \gen{verif-3hop-wasm-8w-30mp} \\
+  \end{talltblr}
+\end{table*}
+
+% Table 4 (source: repro/latex/paper_map.toml -> tables."tab:baselines" = 4)
+\setcounter{table}{3}
+\begin{table*}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Baseline comparison ($8$-core Zen~5 AVX-512, except author-reported ZK-JPEG).},
+    label = {tab:baselines},
+    remark{Note} = {\textsuperscript{a}$3$-hop chain; native 1T verify. \textsuperscript{b}$1$-ch.\ Ajtai ($\approx 3\times$ for $3$ ch.). \textsuperscript{c}M2: $33\,\text{MP}$ ($4976\times 6632$) padded to $2^{25}$; HyperVerITAS: $30\,\text{MP}\to 2^{25}$. \textsuperscript{d}Seq.\ $356$-tile Groth16 (C++ witness, tile RSS); per-tile verify sum. \textsuperscript{e}$1$-hop $4\text{K}$; no $12/30\,\text{MP}$ or chaining. \textsuperscript{f}Jolt with BlindFold, DNG+crop; $1\,\text{MP}$ ($1$ rep), $30\,\text{MP}$ extrap.\ from $0.25/1\,\text{MP}$. \textsuperscript{g}Author-reported ($4$-core AWS Xeon, PicoZK+LPZK, designated verifier; traffic at $2.19\,\text{MP}$ only).},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.15,l] X[2.0,l] X[0.75,c] X[0.95,r] X[1.05,r] X[1.2,r] X[1.0,r]},
+    colsep = 3pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    System & Scope / Edit & Size & Prove (s) & Peak RAM & Proof / Traffic & Verify (s) \\
+    {\sys}\textsuperscript{a} & $3$-hop RAW $\to$ JPEG & $12\,\text{MP}$ & \gen{chain-avx512-prove-time-12mp} & \gen{chain-avx512-prove-rss-12mp}\,\text{GiB} & \gen{chain-avx512-proof-size-12mp}\,\text{KB} & \gen{verif-3hop-native-12mp} \\
+    {\sys}\textsuperscript{a} & $3$-hop RAW $\to$ JPEG & $30\,\text{MP}$ & \gen{chain-avx512-prove-time-30mp} & \gen{chain-avx512-prove-rss-30mp}\,\text{GiB} & \gen{chain-avx512-proof-size-30mp}\,\text{KB} & \gen{verif-3hop-native-30mp} \\
+    VerITAS M1\textsuperscript{b} & Hash preimage (1 ch.) & $30\,\text{MP}$ & \gen{bl-veritas-m1-hash-30mp-time} & \gen{bl-veritas-m1-hash-30mp-rss}\,\text{GiB} & \gen{bl-veritas-m1-hash-30mp-proof}\,\text{KB} & \gen{bl-veritas-m1-hash-30mp-verify} \\
+    VerITAS M2\textsuperscript{c} & $8$-bit crop (1 hop) & $33\,\text{MP}$ & \gen{bl-veritas-m2-crop-30mp-time} & \gen{bl-veritas-m2-crop-30mp-rss}\,\text{GiB} & \gen{bl-veritas-m2-crop-30mp-proof}\,\text{KB} & \gen{bl-veritas-m2-crop-30mp-verify} \\
+    HyperVerITAS\textsuperscript{c} & $8$-bit crop (1 hop) & $30\,\text{MP}$ & \gen{bl-hyperveritas-crop-30mp-time} & \gen{bl-hyperveritas-crop-30mp-rss}\,\text{GiB} & \gen{bl-hyperveritas-crop-30mp-proof}\,\text{MB} & \gen{bl-hyperveritas-crop-30mp-verify} \\
+    TilesProof\textsuperscript{d} & $8$-bit crop (356 tiles) & $12\,\text{MP}$ & \gen{bl-tilesproof-crop-12mp-time} & \gen{bl-tilesproof-crop-12mp-rss}\,\text{GiB} & \gen{bl-tilesproof-crop-12mp-proof}\,\text{KB} & \gen{bl-tilesproof-crop-12mp-verify} \\
+    VIMz\textsuperscript{e} & $8$-bit crop (1 hop) & $8.3\,\text{MP}$ & \gen{bl-vimz-crop-4k-time} & \gen{bl-vimz-crop-4k-rss}\,\text{GiB} & \gen{bl-vimz-crop-4k-proof}\,\text{KB} & \gen{bl-vimz-crop-4k-verify} \\
+    Jolt-ZK (measured)\textsuperscript{f} & RAW dev.\ + crop & $1\,\text{MP}$ & \gen{bl-jolt-dng-1mp-time} & \gen{bl-jolt-dng-1mp-rss}\,\text{GiB} & \gen{bl-jolt-dng-1mp-proof}\,\text{KB} & \gen{bl-jolt-dng-1mp-verify} \\
+    Jolt-ZK (extrap.)\textsuperscript{f} & RAW dev.\ + crop & $30\,\text{MP}$ & \gen{bl-jolt-dng-30mp-time} & \gen{bl-jolt-dng-30mp-rss}\,\text{GiB} & \gen{bl-jolt-dng-1mp-proof}\,\text{KB} & \gen{bl-jolt-dng-1mp-verify} \\
+    ZK-JPEG\textsuperscript{g} & $8$-bit RGB $\to$ JPEG & $10.0\,\text{MP}$ & \gen{bl-zkjpeg-jpeg-10mp-time} & \gen{bl-zkjpeg-jpeg-10mp-rss}\,\text{GiB} & \gen{bl-zkjpeg-jpeg-2mp-traffic}\,\text{GB} & Designated \\
+  \end{talltblr}
+\end{table*}
+
+% Figure 3 (source: repro/latex/paper_map.toml -> figures."fig:scaling" = 3)
+\setcounter{figure}{2}
+\begin{figure*}[t]
+  \centering
+  \begingroup
+  \newcommand{\gcoord}[1]{\ifcsname gen@#1\endcsname\csname gen@#1\endcsname\else 0\fi}
+  \begin{tikzpicture}[font=\footnotesize]
+    % Panel (a): Resolution scaling (8C/16T AVX-512)
+    \begin{scope}[xshift=0cm]
+      \draw[->] (0,0) -- (6.8,0) node[right] {MP};
+      \draw[->] (0,0) -- (0,1.66) node[above] {Prove (s)};
+      \foreach \y/\ylab in {0/0, 0.38/5, 0.76/10, 1.14/15, 1.52/20} {
+        \draw[gray!25] (0,\y) -- (6.6,\y);
+        \draw (-0.08,\y) -- (0,\y) node[left, font=\scriptsize] {\ylab};
+      }
+      \foreach \x/\xlab in {0.5/1, 1.3/3, 3.2/12, 6.2/30} {
+        \draw (\x,-0.08) -- (\x,0) node[below, font=\scriptsize] {\xlab};
+      }
+      \coordinate (r1) at (0.5, {\gcoord{scale-1mp-time}*0.076});
+      \coordinate (r3) at (1.3, {\gcoord{scale-3mp-time}*0.076});
+      \coordinate (r12) at (3.2, {\gcoord{scale-12mp-time}*0.076});
+      \coordinate (r30) at (6.2, {\gcoord{scale-30mp-time}*0.076});
+      \draw[blue!70!black, thick] (r1) -- (r3) -- (r12) -- (r30);
+      \foreach \p in {r1,r3,r12,r30} {\fill[blue!70!black] (\p) circle (1.7pt);}
+      \node[above, font=\scriptsize] at (r1) {\gen{scale-1mp-time}};
+      \node[above, font=\scriptsize] at (r3) {\gen{scale-3mp-time}};
+      \node[above left, font=\scriptsize] at (r12) {\gen{scale-12mp-time}};
+      \node[above left, font=\scriptsize] at (r30) {\gen{scale-30mp-time}};
+      \node[font=\footnotesize\bfseries] at (3.6, 1.72) {(a) Resolution scaling ($8$C/$16$T AVX-512)};
+    \end{scope}
+
+    % Panel (b): Core scaling at 12 MP (AVX-512)
+    \begin{scope}[xshift=9.0cm]
+      \draw[->] (0,0) -- (6.8,0) node[right] {Cores};
+      \draw[->] (0,0) -- (0,1.66) node[above] {Prove (s)};
+      \foreach \y/\ylab in {0/0, 0.38/10, 0.76/20, 1.14/30, 1.52/40} {
+        \draw[gray!25] (0,\y) -- (6.6,\y);
+        \draw (-0.08,\y) -- (0,\y) node[left, font=\scriptsize] {\ylab};
+      }
+      \foreach \x/\xlab in {0.6/1, 2.0/2, 3.4/4, 4.8/8, 6.2/16} {
+        \draw (\x,-0.08) -- (\x,0) node[below, font=\scriptsize] {\xlab};
+      }
+      \draw[dashed, gray!70] (5.5,0) -- (5.5,1.46);
+      \node[right, font=\scriptsize, text=black!70] at (5.52, 1.15) {2nd CCD};
+      \coordinate (c1) at (0.6, {\gcoord{scale-12mp-1c-time}*0.038});
+      \coordinate (c2) at (2.0, {\gcoord{scale-12mp-2c-time}*0.038});
+      \coordinate (c4) at (3.4, {\gcoord{scale-12mp-4c-time}*0.038});
+      \coordinate (c8) at (4.8, {\gcoord{scale-12mp-8c-time}*0.038});
+      \coordinate (c16) at (6.2, {\gcoord{scale-12mp-16c-time}*0.038});
+      \draw[red!70!black, thick] (c1) -- (c2) -- (c4) -- (c8) -- (c16);
+      \foreach \p in {c1,c2,c4,c8,c16} {\fill[red!70!black] (\p) circle (1.7pt);}
+      \node[right, font=\scriptsize] at (c1) {\gen{scale-12mp-1c-time}};
+      \node[above right, font=\scriptsize] at (c2) {\gen{scale-12mp-2c-time}};
+      \node[above right, font=\scriptsize] at (c4) {\gen{scale-12mp-4c-time}};
+      \node[above, font=\scriptsize] at (c8) {\gen{scale-12mp-8c-time}};
+      \node[above, font=\scriptsize] at (c16) {\gen{scale-12mp-16c-time}};
+      \node[font=\footnotesize\bfseries] at (3.6, 1.72) {(b) Core scaling ($12\,\text{MP}$, AVX-512)};
+    \end{scope}
+  \end{tikzpicture}
+  \endgroup
+  \caption{End-to-end three-hop proving time versus image resolution and core count on Zen~5 AVX-512.}
+  \Description{Two-panel line chart of end-to-end three-hop proving time on an eight-core Zen 5 processor with AVX-512. Panel (a) shows proving time rising sub-linearly with image resolution from low to high megapixel counts as fixed tail-folding and table costs amortize. Panel (b) shows proving time dropping steeply from one to eight cores on a single chiplet, followed by a smaller additional drop when spanning two chiplets at sixteen cores.}
+  \label{fig:scaling}
+\end{figure*}
+
+% Table 5 (source: repro/latex/paper_map.toml -> tables."tab:proofsize" = 5)
+\setcounter{table}{4}
+\begin{table}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Three-hop proof size and field-uplink breakdown (KB).},
+    label = {tab:proofsize},
+    remark{Note} = {\textsuperscript{a}Measured $3$-terminal chain without tail merging (saving \gen{chain3-size-saving-pct-12mp}\%/\gen{chain3-size-saving-pct-30mp}\%); design ledger est.\ \gen{proof-size-chain-30mp}\,KB at $30\,\text{MP}$. \textsuperscript{b}$\mathsf{hdr}_1$ plus Hop~1 private hand-off $\mathbf{z}^{(1)}_{\mathrm{term}}$ (\gen{size-handoff-hop1-12mp-kb}/\gen{size-handoff-hop1-30mp-kb}\,\text{KB}); $\mathsf{cap}$, $u_1$, and $F_1$ are extra.},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.75,l] X[0.85,r] X[0.85,r]},
+    colsep = 3pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Component & $12\,\text{MP}$ & $30\,\text{MP}$ \\
+    Capture record $\mathsf{cap}$ & \gen{size-camera-kb} & \gen{size-camera-kb} \\
+    Hop~1 header $\mathsf{hdr}_1$ (GKR, $\mathsf{SC}_q$) & \gen{size-hop1-12mp-kb} & \gen{hop1-hdr-bytes} \\
+    Hop~2 header $\mathsf{hdr}_2$ & \gen{size-hop2-12mp-kb} & \gen{size-hop2-30mp-kb} \\
+    Hop commitments $u_1, u_2$ & \gen{size-uh-both-kb} & \gen{size-uh-both-kb} \\
+    Hop~3 root and Folds $1\text{--}5$ & \gen{size-hop3-pretail-12mp-kb} & \gen{size-hop3-pretail-30mp-kb} \\
+    Merged tail (Folds $6\text{--}7$) & \gen{size-tail-folds-kb} & \gen{size-tail-folds-kb} \\
+    Level-$8$ terminal $\mathbf{z}^{(3)}_{\mathrm{term}}$ & \gen{size-terminal-12mp-kb} & \gen{size-terminal-30mp-kb} \\
+    \textbf{Public proof $\Pi_{0\to 3}$} & \textbf{\gen{chain-avx512-proof-size-12mp}} & \textbf{\gen{proof-size-3hop-30mp}} \\
+    Three-terminal chain\textsuperscript{a} & \gen{chain3-proof-size-12mp} & \gen{chain3-proof-size-30mp} \\
+    Link $1\to 2$ proof + hand-off\textsuperscript{b} & \gen{uplink-proof-12mp-kb} & \gen{uplink-proof-30mp-kb} \\
+  \end{talltblr}
+\end{table}
+
+% Table 6 (source: repro/latex/paper_map.toml -> tables."tab:variants" = 6)
+\setcounter{table}{5}
+\begin{table*}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Chain ablation and Hop~2 edit variants on Zen~5 AVX-512 ($8$C/$16$T).},
+    label = {tab:variants},
+    remark{Note} = {All rows use Hop~3 requantization ($q=75$). \textsuperscript{a}Tail-merged proof saves \gen{chain3-size-saving-pct-12mp}\% ($12\,\text{MP}$) and \gen{chain3-size-saving-pct-30mp}\% ($30\,\text{MP}$) over \texttt{chain3}. \textsuperscript{b}$4000\times 3008$ ($12\,\text{MP}$) and $6016\times 5000$ ($30\,\text{MP}$) input frames.},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.4,l] X[0.7,c] X[0.9,r] X[1.0,r] X[1.1,r] X[1.0,r]},
+    colsep = 3pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Chain Variant & Size & Prove (s) & Peak RAM & Proof (KB) & Verify 1T (s) \\
+    Headline tail-merged (\texttt{star}) & $12\,\text{MP}$ & \gen{chain-avx512-prove-time-12mp} & \gen{chain-avx512-prove-rss-12mp}\,\text{GiB} & \gen{chain-avx512-proof-size-12mp} & \gen{chain-avx512-verify1-time-12mp} \\
+    Headline tail-merged (\texttt{star}) & $30\,\text{MP}$ & \gen{chain-avx512-prove-time-30mp} & \gen{chain-avx512-prove-rss-30mp}\,\text{GiB} & \gen{chain-avx512-proof-size-30mp} & \gen{chain-avx512-verify1-time-30mp} \\
+    Three-terminal (\texttt{chain3})\textsuperscript{a} & $12\,\text{MP}$ & \gen{chain3-prove-time-12mp} & \gen{chain3-prove-rss-12mp}\,\text{GiB} & \gen{chain3-proof-size-12mp} & \gen{chain3-verify1-time-12mp} \\
+    Three-terminal (\texttt{chain3})\textsuperscript{a} & $30\,\text{MP}$ & \gen{chain3-prove-time-30mp} & \gen{chain3-prove-rss-30mp}\,\text{GiB} & \gen{chain3-proof-size-30mp} & \gen{chain3-verify1-time-30mp} \\
+    Full-frame Hop~2 redaction & $12\,\text{MP}$ & \gen{fullframe-prove-time-12mp} & \gen{fullframe-prove-rss-12mp}\,\text{GiB} & \gen{fullframe-proof-size-12mp} & \gen{fullframe-verify1-time-12mp} \\
+    Full-frame Hop~2 redaction & $30\,\text{MP}$ & \gen{fullframe-prove-time-30mp} & \gen{fullframe-prove-rss-30mp}\,\text{GiB} & \gen{fullframe-proof-size-30mp} & \gen{fullframe-verify1-time-30mp} \\
+    $2\times$ downscale Hop~2\textsuperscript{b} & $12\,\text{MP}$ & \gen{downscale-prove-time-12mp} & \gen{downscale-prove-rss-12mp}\,\text{GiB} & \gen{downscale-proof-size-12mp} & \gen{downscale-verify1-time-12mp} \\
+    $2\times$ downscale Hop~2\textsuperscript{b} & $30\,\text{MP}$ & \gen{downscale-prove-time-30mp} & \gen{downscale-prove-rss-30mp}\,\text{GiB} & \gen{downscale-proof-size-30mp} & \gen{downscale-verify1-time-30mp} \\
+  \end{talltblr}
+\end{table*}
+
+% Table 7 (source: repro/latex/paper_map.toml -> tables."tab:verif-breakdown" = 7)
+\setcounter{table}{6}
+\begin{table}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Native $1$-thread verifier breakdown on Zen~5 AVX-512 (ms).},
+    label = {tab:verif-breakdown},
+    remark{Note} = {Medians of $5$ runs; component medians sum to total within rounding. \textsuperscript{a}Includes Hop~2/chain framing ($\approx 3\,\text{ms}$).},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.95,l] X[0.8,r] X[0.68,r] X[0.8,r] X[0.68,r]},
+    colsep = 2.2pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Component & $12\,\text{MP}$ & Share & $30\,\text{MP}$ & Share \\
+    Public JPEG work & \gen{verif-native-jpeg-ms-12mp} & \gen{verif-native-jpeg-pct-12mp}\% & \gen{verif-native-jpeg-ms-30mp} & \gen{verif-native-jpeg-pct-30mp}\% \\
+    Level-$0$ agg.\ ($3$ hops) & \gen{verif-native-l0-agg-ms-12mp} & \gen{verif-native-l0-agg-pct-12mp}\% & \gen{verif-native-l0-agg-ms-30mp} & \gen{verif-native-l0-agg-pct-30mp}\% \\
+    Folding levels \& term. & \gen{verif-native-folds-ms-12mp} & \gen{verif-native-folds-pct-12mp}\% & \gen{verif-native-folds-ms-30mp} & \gen{verif-native-folds-pct-30mp}\% \\
+    Hop~1 GKR/$\mathsf{SC}_q$/towers\textsuperscript{a} & \gen{verif-native-gkr-tower-ms-12mp} & \gen{verif-native-gkr-tower-pct-12mp}\% & \gen{verif-native-gkr-tower-ms-30mp} & \gen{verif-native-gkr-tower-pct-30mp}\% \\
+    \textbf{Total native 1T} & \textbf{\gen{verif-native-total-ms-12mp}} & \textbf{100.0\%} & \textbf{\gen{verif-native-total-ms-30mp}} & \textbf{100.0\%} \\
+  \end{talltblr}
+\end{table}
+
+% Table 8 (source: repro/latex/paper_map.toml -> tables."tab:wasm-scaling" = 8)
+\setcounter{table}{7}
+\begin{table}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {WebAssembly SIMD128 verifier scaling (s) and peak memory.},
+    label = {tab:wasm-scaling},
+    remark{Note} = {Portable AES unless noted; RSS is Node process peak resident set (MiB).},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.15,l] X[0.82,r] X[0.82,r] X[1.02,r] X[1.02,r]},
+    colsep = 2.4pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Configuration & $12\,\text{MP}$ & $30\,\text{MP}$ & RAM 12 & RAM 30 \\
+    Node 1T (portable) & \gen{verif-3hop-wasm-node-12mp} & \gen{verif-3hop-wasm-node-30mp} & \gen{verif-3hop-wasm-rss-12mp}\,\text{MiB} & \gen{verif-3hop-wasm-rss-30mp}\,\text{MiB} \\
+    Node 1T (host AES) & \gen{verif-3hop-wasm-hostaes-12mp} & \gen{verif-3hop-wasm-hostaes-30mp} & \gen{verif-3hop-wasm-hostaes-rss-12mp}\,\text{MiB} & \gen{verif-3hop-wasm-hostaes-rss-30mp}\,\text{MiB} \\
+    Node 1 worker & \gen{verif-3hop-wasm-node-1w-12mp} & \gen{verif-3hop-wasm-node-1w-30mp} & -- & -- \\
+    Node 2 workers & \gen{verif-3hop-wasm-node-2w-12mp} & \gen{verif-3hop-wasm-node-2w-30mp} & -- & -- \\
+    Node 4 workers & \gen{verif-3hop-wasm-node-4w-12mp} & \gen{verif-3hop-wasm-node-4w-30mp} & -- & -- \\
+    Node 8 workers & \gen{verif-3hop-wasm-node-8w-12mp} & \gen{verif-3hop-wasm-node-8w-30mp} & \gen{verif-3hop-wasm-node-8w-rss-12mp}\,\text{MiB} & \gen{verif-3hop-wasm-node-8w-rss-30mp}\,\text{MiB} \\
+    Chromium 1T (single) & \gen{verif-3hop-wasm-12mp} & \gen{verif-3hop-wasm-30mp} & -- & -- \\
+    Chromium 1 worker & \gen{verif-3hop-wasm-1w-12mp} & \gen{verif-3hop-wasm-1w-30mp} & -- & -- \\
+    Chromium 8 workers & \gen{verif-3hop-wasm-8w-12mp} & \gen{verif-3hop-wasm-8w-30mp} & -- & -- \\
+  \end{talltblr}
+\end{table}
+
+% Table 9 (source: repro/latex/paper_map.toml -> tables."tab:variance" = 9)
+\setcounter{table}{8}
+\begin{table*}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {Repetition variance ($5$ timed runs) for headline AVX-512 and Neoverse-N1 runs (s).},
+    label = {tab:variance},
+    remark{Note} = {IQR = interquartile range ($Q_3 - Q_1$). MT verify uses $16$ threads on Zen~5 AVX-512 and $8$ threads on Neoverse-N1.},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.2,l] X[0.65,c] X[0.85,r] X[0.85,r] X[0.85,r] X[0.85,r] X[0.85,r] X[0.85,r]},
+    colsep = 3pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Platform / Metric & Size & Min (s) & Median (s) & Max (s) & IQR (s) & MT Med & MT IQR \\
+    Zen~5 AVX-512 Prove & $12\,\text{MP}$ & \gen{chain-avx512-prove-time-12mp-min} & \gen{chain-avx512-prove-time-12mp} & \gen{chain-avx512-prove-time-12mp-max} & \gen{chain-avx512-prove-time-12mp-iqr} & -- & -- \\
+    Zen~5 AVX-512 Prove & $30\,\text{MP}$ & \gen{chain-avx512-prove-time-30mp-min} & \gen{chain-avx512-prove-time-30mp} & \gen{chain-avx512-prove-time-30mp-max} & \gen{chain-avx512-prove-time-30mp-iqr} & -- & -- \\
+    Zen~5 AVX-512 Verify & $12\,\text{MP}$ & \gen{chain-avx512-verify1-time-12mp-min} & \gen{chain-avx512-verify1-time-12mp} & \gen{chain-avx512-verify1-time-12mp-max} & \gen{chain-avx512-verify1-time-12mp-iqr} & \gen{chain-avx512-verifymt-time-12mp} & \gen{chain-avx512-verifymt-time-12mp-iqr} \\
+    Zen~5 AVX-512 Verify & $30\,\text{MP}$ & \gen{chain-avx512-verify1-time-30mp-min} & \gen{chain-avx512-verify1-time-30mp} & \gen{chain-avx512-verify1-time-30mp-max} & \gen{chain-avx512-verify1-time-30mp-iqr} & \gen{chain-avx512-verifymt-time-30mp} & \gen{chain-avx512-verifymt-time-30mp-iqr} \\
+    Neoverse-N1 Prove & $12\,\text{MP}$ & \gen{chain-arm-prove-time-12mp-min} & \gen{chain-arm-prove-time-12mp} & \gen{chain-arm-prove-time-12mp-max} & \gen{chain-arm-prove-time-12mp-iqr} & -- & -- \\
+    Neoverse-N1 Prove & $30\,\text{MP}$ & \gen{chain-arm-prove-time-30mp-min} & \gen{chain-arm-prove-time-30mp} & \gen{chain-arm-prove-time-30mp-max} & \gen{chain-arm-prove-time-30mp-iqr} & -- & -- \\
+    Neoverse-N1 Verify & $12\,\text{MP}$ & \gen{chain-arm-verify1-time-12mp-min} & \gen{chain-arm-verify1-time-12mp} & \gen{chain-arm-verify1-time-12mp-max} & \gen{chain-arm-verify1-time-12mp-iqr} & \gen{chain-arm-verifymt-time-12mp} & \gen{chain-arm-verifymt-time-12mp-iqr} \\
+    Neoverse-N1 Verify & $30\,\text{MP}$ & \gen{chain-arm-verify1-time-30mp-min} & \gen{chain-arm-verify1-time-30mp} & \gen{chain-arm-verify1-time-30mp-max} & \gen{chain-arm-verify1-time-30mp-iqr} & \gen{chain-arm-verifymt-time-30mp} & \gen{chain-arm-verifymt-time-30mp-iqr} \\
+  \end{talltblr}
+\end{table*}
+
+% Table 10 (source: repro/latex/paper_map.toml -> tables."tab:fidelity-huff-ct" = 10)
+\setcounter{table}{9}
+\begin{table*}[t]
+  \centering
+  \begin{talltblr}[
+    caption = {RAW development fidelity, JPEG Huffman overhead, and camera constant-time audit.},
+    label = {tab:fidelity-huff-ct},
+    remark{Note} = {LibRaw corpus: \gen{fid-libraw-crop-count} crops across \gen{fid-libraw-camera-count} cameras (\gen{fid-libraw-cameras}). Constant-time audit on AArch64 Neoverse-N1: \gen{ct-scan-symbols} symbols scanned, \gen{ct-dudect-kernels} dudect kernels at \gen{ct-dudect-samples} samples each, threshold $|t| < \gen{ct-dudect-threshold}$.},
+  ]{
+    width = \linewidth,
+    colspec = {X[2.5,l] X[1.4,r] X[1.4,r] X[1.4,r]},
+    colsep = 3pt,
+    rowsep = 0.2pt,
+    row{1} = {font=\bfseries},
+    rows = {valign=m},
+    hline{1,2,Z} = {1pt},
+  }
+    Evaluation / Comparison & Metric 1 & Metric 2 & Metric 3 \\
+    Fixed-point vs float64 ref. & PSNR \gen{fid-libraw-f64-psnr-med}\,dB (\gen{fid-libraw-f64-psnr-min}--\gen{fid-libraw-f64-psnr-max}) & SSIM \gen{fid-libraw-f64-ssim-med} (\gen{fid-libraw-f64-ssim-min}--\gen{fid-libraw-f64-ssim-max}) & $\Delta E_{00}$ \gen{fid-libraw-f64-de00-med} (\gen{fid-libraw-f64-de00-min}--\gen{fid-libraw-f64-de00-max}) \\
+    vs LibRaw $8$-bit sRGB & PSNR \gen{fid-libraw-srgb-psnr-med}\,dB (\gen{fid-libraw-srgb-psnr-min}--\gen{fid-libraw-srgb-psnr-max}) & SSIM \gen{fid-libraw-srgb-ssim-med} (\gen{fid-libraw-srgb-ssim-min}--\gen{fid-libraw-srgb-ssim-max}) & $\Delta E_{00}$ \gen{fid-libraw-srgb-de00-med} (\gen{fid-libraw-srgb-de00-min}--\gen{fid-libraw-srgb-de00-max}) \\
+    vs LibRaw tone-matched & PSNR \gen{fid-libraw-tone-psnr-med}\,dB (\gen{fid-libraw-tone-psnr-min}--\gen{fid-libraw-tone-psnr-max}) & SSIM \gen{fid-libraw-tone-ssim-med} (\gen{fid-libraw-tone-ssim-min}--\gen{fid-libraw-tone-ssim-max}) & $\Delta E_{00}$ \gen{fid-libraw-tone-de00-med} (\gen{fid-libraw-tone-de00-min}--\gen{fid-libraw-tone-de00-max}) \\
+    Annex~K Huffman overhead & Real corpus med.\ \gen{huff-corpus-overhead-med}\% & Range \gen{huff-corpus-overhead-min}--\gen{huff-corpus-overhead-max}\% & Synth.\ scene \gen{huff-synth-scene-12mp-overhead}/\gen{huff-synth-scene-30mp-overhead}\% \\
+    AArch64 camera dudect & \gen{ct-dudect-kernels} kernels, \gen{ct-dudect-samples} samples & Max $|t|$ = \gen{ct-dudect-max-t} ($< \gen{ct-dudect-threshold}$) & All PASS (full commit \gen{ct-dudect-full-commit-t}) \\
+  \end{talltblr}
+\end{table*}
+
+\end{document}

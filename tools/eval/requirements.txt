@@ -1,0 +1,18 @@
+# Pinned Python 3.12 dependencies for tools/eval/ evaluation scripts.
+# Install in a Python 3.12 virtual environment:
+#   python3.12 -m venv .venv-eval && .venv-eval/bin/pip install -r tools/eval/requirements.txt
+#
+# System tool recommended for exact lossless JPEG Huffman re-encoding in
+# jpeg_huffman_overhead.py (optional; script falls back to Pillow if absent):
+#   libjpeg-turbo-progs (provides `jpegtran`)
+
+numpy==2.5.5
+rawpy==0.28.0
+pillow==13.0.0
+scikit-image==0.26.0
+scipy==1.18.1
+imageio==2.38.2
+tifffile==2026.11.26
+networkx==3.7
+lazy-loader==0.6
+packaging==26.4

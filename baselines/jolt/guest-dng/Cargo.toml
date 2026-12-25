@@ -1,0 +1,26 @@
+[package]
+name = "zkd-jolt-guest-dng"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0 OR MIT"
+
+[features]
+guest = []
+
+[dependencies]
+zkd-jolt-stmt = { path = "../stmt" }
+jolt = { package = "jolt-sdk", git = "https://github.com/a16z/jolt", rev = "fe1cc674aa40a6036ff7310ee2344644bb45093a" }
+jolt-inlines-sha2 = { git = "https://github.com/a16z/jolt", rev = "fe1cc674aa40a6036ff7310ee2344644bb45093a" }
+serde = { version = "1", default-features = false, features = ["alloc"] }
+
+[lib]
+test = false
+doctest = false
+bench = false
+
+[[bin]]
+name = "zkd-jolt-guest-dng"
+path = "src/main.rs"
+test = false
+bench = false

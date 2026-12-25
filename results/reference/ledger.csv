@@ -1,0 +1,2 @@
+system,variant,hop,statement,size_mp,width,height,isa,cores,threads,phase,rep,seconds,peak_rss_kib,proof_bytes,comm_bytes,digest,src_version
+design-ledger,commit-and-prove,e2e,chain-3hop,30,6000,5000,,,,prove,ledger,,,943000,,"design accounting: three independent hop proofs with one terminal each, same footing as the folded chain",

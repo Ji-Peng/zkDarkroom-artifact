@@ -1,0 +1,16 @@
+[package]
+name = "zkd-dng-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+description = "Deterministic integer RAW developer structured as a fused linear kernel plus one lookup table"
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
+
+[lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"

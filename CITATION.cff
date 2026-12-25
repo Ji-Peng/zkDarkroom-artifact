@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it using the metadata below."
+title: "zkDarkroom: Verifiable RAW Development, Multi-Hop Redaction, and Lossy Delivery for Photojournalism"
+type: software
+version: "0.1.0"
+license:
+  - MIT
+  - Apache-2.0
+authors:
+  - family-names: "Zhang"
+    given-names: "Jipeng"
+    orcid: "https://orcid.org/0000-0002-0679-7212"
+  - family-names: "Zhang"
+    given-names: "Jiaheng"
+    orcid: "https://orcid.org/0000-0002-7950-7845"
+repository-code: "https://github.com/Ji-Peng/zkDarkroom-artifact"
+url: "https://eprint.iacr.org/2026/3561"
+keywords:
+  - post-quantum cryptography
+  - zero-knowledge proofs
+  - lattice-based cryptography
+  - media provenance
+  - RAW image processing
+  - JPEG

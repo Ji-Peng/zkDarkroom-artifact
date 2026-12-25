@@ -1,0 +1,99 @@
+[package]
+name = "zkd-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Prototype for Zkd: streaming Ajtai-commitment signer + edit arithmetization"
+
+[dependencies]
+# Bayer frame reader and synthetic frames for the camera benchmark.
+zkd-bayer = { path = "../bayer" }
+# Reference RAW developer whose fused kernels and table the development relation certifies.
+zkd-dng-core = { path = "../dng-core" }
+# Reference integer DCT and coefficient-domain edits for Hop 2 / Hop 3 relations.
+zkd-jpeg-core = { path = "../jpeg-core" }
+# Baseline JPEG parser and entropy decoder for Hop 3 public output verification.
+jpeg-ref = { path = "../jpeg-ref" }
+
+[features]
+# Disable all AVX-512 / IFMA / VNNI / 512-bit VAES dispatch paths at compile time.
+# Also engaged automatically when targeting AVX2 without AVX-512F (e.g. x86-64-v3).
+no-avx512 = []
+# Heap tracker with call sites for memory profiling (`memtrace`); benchmark binaries install it
+# as their global allocator.
+mem-trace = []
+# Full-size and full-sample variants of the slowest tests (statistical zero-knowledge checks,
+# 3 MP verifier-key differentials, alternative JL and matrix modes); the default run keeps
+# smaller versions of the same checks.
+slow-tests = []
+
+# The benchmark binaries and rustdoc carry no tests; skipping their test harnesses keeps
+# `cargo test` to the single library test binary.
+[lib]
+doctest = false
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"
+test = false
+
+[[bin]]
+name = "camera_bench"
+path = "src/bin/camera_bench.rs"
+test = false
+
+[[bin]]
+name = "bayer_camera_bench"
+path = "src/bin/bayer_camera_bench.rs"
+test = false
+
+[[bin]]
+name = "compress_bench"
+path = "src/bin/compress_bench.rs"
+test = false
+
+[[bin]]
+name = "zkd_profiles"
+path = "src/bin/zkd_profiles.rs"
+test = false
+
+[[bin]]
+name = "kernel_bench"
+path = "src/bin/kernel_bench.rs"
+test = false
+
+[lints.clippy]
+# Numeric kernels index several parallel buffers in one loop and the prove/verify
+# entry points take many parameters; these forms are deliberate.
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+# The field types keep inherent `add`/`sub`/`mul`/`neg` next to the operator traits,
+# so the kernels name the exact routine they call.
+should_implement_trait = "allow"
+
+
+[[bin]]
+name = "develop_bench"
+path = "src/bin/develop_bench.rs"
+test = false
+
+[[bin]]
+name = "chain_bench"
+path = "src/bin/chain_bench.rs"
+test = false
+
+[[bin]]
+name = "bundle_gen"
+path = "src/bin/bundle_gen.rs"
+test = false
+
+[[bin]]
+name = "gkr_logup_bench"
+path = "src/bin/gkr_logup_bench.rs"
+test = false
+
+[[bin]]
+name = "pcs_bench"
+path = "src/bin/pcs_bench.rs"
+test = false

@@ -1,0 +1,33 @@
+# Expected-result tolerances for repro/check_expected.py.
+# Relative tolerances are fractional (0.15 = +-15%, 0.20 = +-20%, 0.10 = +-10%).
+
+[time]
+default_rel = 0.15
+camera_n1_rel = 0.15
+camera_a35_rel = 0.15
+wasm_rel = 0.20
+
+[rss]
+default_rel = 0.10
+
+[exact]
+proof_bytes = true
+comm_bytes = true
+digest = true
+# Baselines whose proof serialization varies slightly per run (decimal JSON or small transcript variance).
+variable_proof_systems = ["tilesproof", "akita"]
+variable_proof_rel = 0.01
+# Randomized FRI / lattice-compression proofs vary by a few percent across runs of the same statement
+# (VerITAS Mode 2 spans -3%..+2%, Plonky3 ZK FRI spans -1%..+2%, Greyhound at 2^26 spans -8%..+1%),
+# so their per-group medians are compared with a wider relative band.
+variable_proof_wide_systems = ["veritas-mode2", "plonky3", "greyhound"]
+variable_proof_wide_rel = 0.10
+# Systems whose comm_bytes column mirrors a variable-size proof rather than a fixed commitment header.
+variable_comm_systems = ["plonky3"]
+# Systems whose digest column changes across repetitions (randomized ZK proof hash or per-rep witness seed).
+variable_digest_systems = ["plonky3", "zkdarkroom-pcs"]
+
+[matching]
+wasm_isas = ["wasm-simd128", "wasm-scalar", "wasm"]
+camera_hops = ["hop0"]
+camera_isas = ["a35", "neoverse-n1"]

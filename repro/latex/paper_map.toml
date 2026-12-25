@@ -1,0 +1,21 @@
+# Authoritative mapping from standalone float labels in paper-results.tex
+# to their table and figure numbers in the paper.
+#
+# Each float in repro/latex/paper-results.tex sets its LaTeX counter to
+# (number - 1) immediately before the float so the rendered caption matches
+# the paper numbering.
+
+[tables]
+"tab:headline" = 1
+"tab:params" = 2
+"tab:perf" = 3
+"tab:baselines" = 4
+"tab:proofsize" = 5
+"tab:variants" = 6
+"tab:verif-breakdown" = 7
+"tab:wasm-scaling" = 8
+"tab:variance" = 9
+"tab:fidelity-huff-ct" = 10
+
+[figures]
+"fig:scaling" = 3

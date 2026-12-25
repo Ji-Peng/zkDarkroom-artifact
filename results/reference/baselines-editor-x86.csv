@@ -1,0 +1,167 @@
+system,variant,hop,statement,size_mp,width,height,isa,cores,threads,phase,rep,seconds,peak_rss_kib,proof_bytes,comm_bytes,digest,src_version
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,prove,1,66.108,24435368,193756608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,verify,1,16.225,24435368,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,prove,1,85.564,30457644,258340288,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,verify,1,14.874,30457644,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,blur,8.39,4096,2048,avx512,8,16,SKIP,NA,NA,NA,NA,NA,HyperVerITAS only implements affine crop and grayscale IOPs,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,resize,8.39,4096,2048,avx512,8,16,SKIP,NA,NA,NA,NA,NA,HyperVerITAS only implements affine crop and grayscale IOPs,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,prove,1,131.443,48819912,270696864,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,verify,1,31.656,48819912,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,prove,1,169.303,60903324,360927216,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,verify,1,29.171,60903324,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,blur,16.78,4096,4096,avx512,8,16,SKIP,NA,NA,NA,NA,NA,HyperVerITAS only implements affine crop and grayscale IOPs,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,resize,16.78,4096,4096,avx512,8,16,SKIP,NA,NA,NA,NA,NA,HyperVerITAS only implements affine crop and grayscale IOPs,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,prove,2,65.857,24424772,193756608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,verify,2,15.907,24424772,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,prove,2,85.188,30468876,258340288,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,verify,2,14.736,30468876,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,prove,2,131.064,48802104,270696864,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,verify,2,31.77,48802104,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,prove,2,168.358,60906328,360927216,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,verify,2,29.167,60906328,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,prove,3,65.93,24466504,193756608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,verify,3,15.981,24466504,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,prove,3,85.239,30511352,258340288,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,verify,3,14.747,30511352,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,prove,3,131.923,48840312,270696864,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,verify,3,31.36,48840312,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,prove,3,168.831,60906604,360927216,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,verify,3,28.992,60906604,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,prove,4,66.216,24457216,193756608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,verify,4,15.901,24457216,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,prove,4,85.574,30479864,258340288,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,verify,4,14.732,30479864,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,prove,4,131.112,48808924,270696864,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,verify,4,31.347,48808924,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,prove,4,168.722,60878572,360927216,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,verify,4,29.106,60878572,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,prove,5,65.984,24477304,193756608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,crop,8.39,4096,2048,avx512,8,16,verify,5,15.886,24477304,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,prove,5,85.317,30470972,258340288,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^23,edit,grayscale,8.39,4096,2048,avx512,8,16,verify,5,14.733,30470972,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,prove,5,131.337,48845716,270696864,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,crop,16.78,4096,4096,avx512,8,16,verify,5,31.484,48845716,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,prove,5,168.785,60907576,360927216,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:2^24,edit,grayscale,16.78,4096,4096,avx512,8,16,verify,5,29.09,60907576,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,prove,1,264.686,96382400,362980608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,verify,1,59.917,96382400,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,prove,1,338.44,120413304,483972128,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,verify,1,54.321,120413304,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,blur,30.0,4000,7500,avx512,8,16,SKIP,NA,NA,NA,NA,NA,HyperVerITAS only implements affine crop and grayscale IOPs,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,resize,30.0,4000,7500,avx512,8,16,SKIP,NA,NA,NA,NA,NA,HyperVerITAS only implements affine crop and grayscale IOPs,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,prove,2,263.668,96373788,362980608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,verify,2,60.162,96373788,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,prove,2,337.868,120396680,483972128,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,verify,2,54.554,120396680,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,prove,3,265.523,96356300,362980608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,verify,3,60.145,96356300,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,prove,3,337.99,120398344,483972128,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,verify,3,54.488,120398344,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,prove,4,262.452,96367984,362980608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,verify,4,60.379,96367984,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,prove,4,336.709,120423648,483972128,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,verify,4,54.599,120423648,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,prove,5,265.058,96367064,362980608,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,crop,30.0,4000,7500,avx512,8,16,verify,5,60.535,96367064,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,prove,5,337.806,120381884,483972128,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+hyperveritas,brakedown:padded-2^25,edit,grayscale,30.0,4000,7500,avx512,8,16,verify,5,55.186,120381884,0,NA,NA,915c48a29252067121832ea9c51fdaff5ec9a961
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,prove,1,176.315103,41942808,150776,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,verify,1,4.077184,41942808,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,prove,2,177.116838,41944224,150776,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,verify,2,4.076403,41944224,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,prove,3,176.749282,41941256,150776,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,verify,3,4.085303,41941256,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,prove,4,176.898395,41945052,150776,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,verify,4,4.088726,41945052,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,prove,5,177.514585,41940384,150776,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,12.0,4000,3000,avx512,8,16,verify,5,4.067785,41940384,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,prove,1,416.502806,83920336,158200,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,verify,1,10.989010,83920336,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,prove,2,382.654658,83919256,158200,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,verify,2,9.919248,83919256,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,prove,3,415.795980,83928624,158200,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,verify,3,10.943963,83928624,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,prove,4,383.198703,83925208,158200,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,verify,4,9.920169,83925208,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,prove,5,370.559086,83919100,158200,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode1,ajtai-plonky2-fri:1-channel,edit,hash,30.0,6000,5000,avx512,8,16,verify,5,9.964517,83919100,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,prove,1,28.555891,17227444,167533,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,verify,1,0.753174,17227444,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,prove,1,471.346159,260256160,227900,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,verify,1,1.644592,260256160,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,prove,2,28.667201,17235288,172448,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,verify,2,0.757189,17235288,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,prove,2,473.059739,258674552,227900,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,verify,2,1.572879,258674552,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,prove,3,28.394070,17235164,170479,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,verify,3,0.762825,17235164,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,prove,3,471.222512,259197176,227900,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,verify,3,1.630123,259197176,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,prove,4,28.413743,17228752,175042,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,verify,4,0.754888,17228752,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,prove,4,472.496193,258672524,227900,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,verify,4,1.666794,258672524,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,prove,5,28.417894,17223080,175908,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,12.0,4000,3000,avx512,8,16,verify,5,0.757747,17223080,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,prove,5,465.852971,259725220,227900,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,12.0,4000,3000,avx512,8,16,verify,5,1.670882,259725220,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,33.0,4976,6632,avx512,8,16,prove,1,28.478403,17285900,174611,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,crop,33.0,4976,6632,avx512,8,16,verify,1,0.708176,17285900,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,33.0,4976,6632,avx512,8,16,prove,1,1003.639327,530158332,236092,NA,NA,9947301146297c883e3c515c367e264eaee24178
+veritas-mode2,plonky2-fri,edit,grayscale,33.0,4976,6632,avx512,8,16,verify,1,4.268522,530158332,0,NA,NA,9947301146297c883e3c515c367e264eaee24178
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,blur,12.04,1025,11748,avx512,8,16,SKIP,NA,NA,NA,NA,NA,Trust Nobody does not implement blur (tile partitioning breaks cross-tile convolutions),da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,crop,12.04,1025,11748,avx512,8,16,prove,1,1465.970000,519440,251673,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,crop,12.04,1025,11748,avx512,8,16,verify,1,238.010000,519440,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,grayscale,12.04,1025,11748,avx512,8,16,prove,1,2855.040000,1306616,251633,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,grayscale,12.04,1025,11748,avx512,8,16,verify,1,253.960000,1306616,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,crop,12.04,1025,11748,avx512,8,16,prove,2,1472.840000,523204,251725,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,crop,12.04,1025,11748,avx512,8,16,verify,2,240.310000,523204,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,grayscale,12.04,1025,11748,avx512,8,16,prove,2,2858.950000,1303984,251683,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:wasm-witness,edit,grayscale,12.04,1025,11748,avx512,8,16,verify,2,254.600000,1303984,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:cpp-witness,edit,blur,12.04,1025,11748,avx512,8,16,SKIP,NA,NA,NA,NA,NA,Trust Nobody does not implement blur (tile partitioning breaks cross-tile convolutions),da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:cpp-witness,edit,crop,12.04,1025,11748,avx512,8,16,prove,1,696.350000,522088,251630,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:cpp-witness,edit,crop,12.04,1025,11748,avx512,8,16,verify,1,240.930000,522088,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:cpp-witness,edit,grayscale,12.04,1025,11748,avx512,8,16,prove,1,1402.610000,1302436,251666,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025:cpp-witness,edit,grayscale,12.04,1025,11748,avx512,8,16,verify,1,254.360000,1302436,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049:wasm-witness,edit,blur,30.43,2049,14850,avx512,8,16,SKIP,NA,NA,NA,NA,NA,Trust Nobody does not implement blur (tile partitioning breaks cross-tile convolutions),da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049:wasm-witness,edit,crop,30.43,2049,14850,avx512,8,16,prove,1,3488.470000,1026624,318124,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049:wasm-witness,edit,crop,30.43,2049,14850,avx512,8,16,verify,1,378.000000,1026624,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049:cpp-witness,edit,blur,30.43,2049,14850,avx512,8,16,SKIP,NA,NA,NA,NA,NA,Trust Nobody does not implement blur (tile partitioning breaks cross-tile convolutions),da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049:cpp-witness,edit,crop,30.43,2049,14850,avx512,8,16,prove,1,1639.350000,1027852,318167,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049:cpp-witness,edit,crop,30.43,2049,14850,avx512,8,16,verify,1,372.800000,1027852,0,NA,NA,da4d23d70475b48ad134b0cfa40b70d643f65e81
+vimz,nova-circom:4k,edit,crop,8.29,3840,2160,avx512,8,16,prove,1,1531.266621,2019400,30918,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:4k,edit,crop,8.29,3840,2160,avx512,8,16,verify,1,0.407286,2019400,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:4k,edit,crop,8.29,3840,2160,avx512,8,16,prove,2,1531.752899,1930804,30918,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:4k,edit,crop,8.29,3840,2160,avx512,8,16,verify,2,0.391726,1930804,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:4k,edit,crop,8.29,3840,2160,avx512,8,16,prove,3,1543.323026,2047092,30918,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:4k,edit,crop,8.29,3840,2160,avx512,8,16,verify,3,0.391670,2047092,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,prove,1,206.333203,839036,30089,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,verify,1,0.184551,839036,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,prove,2,205.883222,884428,30089,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,verify,2,0.182204,884428,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,prove,3,205.391294,886496,30089,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,verify,3,0.196145,886496,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,prove,4,205.043542,895020,30089,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,verify,4,0.193006,895020,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,prove,5,205.224388,890160,30089,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:hd,edit,crop,0.92,1280,720,avx512,8,16,verify,5,0.205533,890160,0,NA,NA,9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom,edit,crop,12.0,4000,3000,avx512,8,16,SKIP,NA,NA,NA,NA,NA,no 12 MP circuit shipped upstream (only HD and 4K),9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom,edit,crop,30.0,6000,5000,avx512,8,16,SKIP,NA,NA,NA,NA,NA,no 30 MP circuit shipped upstream (only HD and 4K),9505c178cd7767bdbd74857617a6968df699d8de
+vimz,nova-circom:chain-k3,edit,crop-chain-k3,NA,NA,NA,avx512,8,16,SKIP,NA,NA,NA,NA,NA,upstream proves one edit per Nova instance; no chaining driver,9505c178cd7767bdbd74857617a6968df699d8de
+tilesproof,poseidon-groth16-tiles:356-tiles-33x1025,edit,resize,12.04,1025,11748,avx512,8,16,SKIP,NA,NA,NA,NA,NA,not run: resize is not an edit used in our comparison,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049,edit,resize,30.43,2049,14850,avx512,8,16,SKIP,NA,NA,NA,NA,NA,not run: resize is not an edit used in our comparison,da4d23d70475b48ad134b0cfa40b70d643f65e81
+tilesproof,poseidon-groth16-tiles:450-tiles-33x2049,edit,grayscale,30.43,2049,14850,avx512,8,16,SKIP,NA,NA,NA,NA,NA,tile circuit has 3.65M constraints and needs a 2^23 powers-of-tau file (only 2^21 available); setup and 450 proofs not feasible in the time budget,da4d23d70475b48ad134b0cfa40b70d643f65e81
+jolt,zk,hop1,dng-crop,0.249,576,432,avx512,8,16,prove,1,489.749876,61566296,96588,96588,4b680d71f8bce43db8c443fbaa6a91f2e3f55bd77181ed0e0d77c947aab11bf3,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop1,dng-crop,0.249,576,432,avx512,8,16,verify,1,0.131255,61566296,96588,96588,4b680d71f8bce43db8c443fbaa6a91f2e3f55bd77181ed0e0d77c947aab11bf3,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop1,dng-crop,0.249,576,432,avx512,8,16,prove,2,489.448268,61643780,96588,96588,4b680d71f8bce43db8c443fbaa6a91f2e3f55bd77181ed0e0d77c947aab11bf3,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop1,dng-crop,0.249,576,432,avx512,8,16,verify,2,0.131937,61643780,96588,96588,4b680d71f8bce43db8c443fbaa6a91f2e3f55bd77181ed0e0d77c947aab11bf3,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop1,dng-crop,0.249,576,432,avx512,8,16,prove,3,490.421719,61517816,96588,96588,4b680d71f8bce43db8c443fbaa6a91f2e3f55bd77181ed0e0d77c947aab11bf3,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop1,dng-crop,0.249,576,432,avx512,8,16,verify,3,0.132016,61517816,96588,96588,4b680d71f8bce43db8c443fbaa6a91f2e3f55bd77181ed0e0d77c947aab11bf3,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop1,dng-crop,0.995,1152,864,avx512,8,16,prove,1,1514.791528,193821068,100118,100118,b1c1da84a96fe495642015eeb503ad7449d1250dd3ce99fdc21c223adc7f37aa,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop1,dng-crop,0.995,1152,864,avx512,8,16,verify,1,0.139019,193821068,100118,100118,b1c1da84a96fe495642015eeb503ad7449d1250dd3ce99fdc21c223adc7f37aa,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop3,dct-q75-k16,0.249,576,432,avx512,8,16,prove,1,691.684521,69601060,100036,100036,5990fa70b42009f413006ce3719359d49dc73166aef0e80c10735c39e0cb7a6b,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop3,dct-q75-k16,0.249,576,432,avx512,8,16,verify,1,0.139756,69601060,100036,100036,5990fa70b42009f413006ce3719359d49dc73166aef0e80c10735c39e0cb7a6b,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop3,dct-q75-k16,0.249,576,432,avx512,8,16,prove,2,691.271044,69590136,100036,100036,5990fa70b42009f413006ce3719359d49dc73166aef0e80c10735c39e0cb7a6b,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop3,dct-q75-k16,0.249,576,432,avx512,8,16,verify,2,0.140196,69590136,100036,100036,5990fa70b42009f413006ce3719359d49dc73166aef0e80c10735c39e0cb7a6b,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop3,dct-q75-k16,0.249,576,432,avx512,8,16,prove,3,696.225283,69600612,100036,100036,5990fa70b42009f413006ce3719359d49dc73166aef0e80c10735c39e0cb7a6b,fe1cc674aa40a6036ff7310ee2344644bb45093a
+jolt,zk,hop3,dct-q75-k16,0.249,576,432,avx512,8,16,verify,3,0.142292,69600612,100036,100036,5990fa70b42009f413006ce3719359d49dc73166aef0e80c10735c39e0cb7a6b,fe1cc674aa40a6036ff7310ee2344644bb45093a

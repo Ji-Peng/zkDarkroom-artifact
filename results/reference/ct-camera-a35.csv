@@ -1,0 +1,6 @@
+kernel,arch,frame_w,frame_h,n_samples,n0,n1,mean0_ticks,mean1_ticks,t_uncropped,max_abs_t,threshold,verdict,device,src_version
+limb_split,aarch64,16,16,100000,50000,50000,217.00,216.94,0.4092,1.2921,4.5,PASS,cortex-a35-board,aa0ea28
+crt_inner,aarch64,16,16,100000,50000,50000,7151.56,7151.12,0.1393,1.7233,4.5,PASS,cortex-a35-board,aa0ea28
+crt_slot_major,aarch64,16,16,100000,50000,50000,14059.96,14058.37,0.3020,1.8720,4.5,PASS,cortex-a35-board,aa0ea28
+mask_expand,aarch64,16,16,100000,50000,50000,1870.77,1871.05,-0.5643,1.8647,4.5,PASS,cortex-a35-board,aa0ea28
+full_commit,aarch64,16,16,100000,50000,50000,447224.52,447225.44,-0.1352,2.2945,4.5,PASS,cortex-a35-board,aa0ea28

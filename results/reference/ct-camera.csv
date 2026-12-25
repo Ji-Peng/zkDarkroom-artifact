@@ -1,0 +1,24 @@
+phase,category,target,instructions,multiplies,findings_total,cond_branches,indirect_branches,calls,divisions,reg_offset_addrs,n_samples,t_uncropped,max_abs_t,threshold,verdict,notes,src_version
+ct_scan,limb_split,zkd_engine::bayer_signer::split_block,32,0,0,0,0,0,0,0,,,,,STRAIGHT_LINE,straight-line NEON 32-sample limb split,4ed68a4
+ct_scan,limb_split,zkd_engine::bayer_signer::split_samples,120,0,15,9,0,4,0,2,,,,,NO_DIV_NO_INDIRECT,public-length chunk loop calling split_block,4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::forward_4x_u8_into_crt2,92,0,7,4,0,3,0,0,,,,,NO_DIV_NO_INDIRECT,dispatch to fixed-count AArch64 4x u8 NTT,4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::forward_4x_u8_raw_a35,520,48,4,4,0,0,0,0,,,,,NO_DIV_NO_INDIRECT,4x u8 radix-8 NTT (fixed-count loops),4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::forward_i16_into_crt2,228,0,13,5,0,4,0,4,,,,,NO_DIV_NO_INDIRECT,i16 blinding NTT into CRT2 buffer,4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::dot24_crt2_acc_neon,184,1,7,5,0,1,0,1,,,,,NO_DIV_NO_INDIRECT,NEON 24-lane CRT2 MAC (public n_cols loop),4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::dot24_crt2_acc_hybrid,224,1,7,5,0,1,0,1,,,,,NO_DIV_NO_INDIRECT,hybrid NEON+scalar CRT2 MAC (public n_cols loop),4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::mac_block_crt2_acc,448,12,48,35,0,11,0,2,,,,,NO_DIV_NO_INDIRECT,CRT2 block MAC over public slots and panels,4ed68a4
+ct_scan,crt_kernel,<zkd_engine::mac16::crt2::Crt2Acc>::flush_into,348,0,65,29,0,36,0,0,,,,,NO_DIV_NO_INDIRECT,CRT2 inverse NTT + Garner flush over public kappa,4ed68a4
+ct_scan,crt_kernel,<zkd_engine::mac16::crt2::Crt2AccGroup>::flush_chunk_into,536,10,87,47,0,40,0,0,,,,,NO_DIV_NO_INDIRECT,slot-major CRT2 accumulator flush over public kappa,4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::flush_row_strided::<false>,312,4,16,2,0,4,0,10,,,,,NO_DIV_NO_INDIRECT,single-row inverse NTT + Garner reconstruction,4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::ntt_fwd_64,392,34,2,2,0,0,0,0,,,,,NO_DIV_NO_INDIRECT,64-point forward NTT (public fixed-count loops),4ed68a4
+ct_scan,crt_kernel,zkd_engine::mac16::crt2::ntt_inv_64,332,35,1,1,0,0,0,0,,,,,NO_DIV_NO_INDIRECT,64-point inverse NTT (public fixed-count loop),4ed68a4
+ct_scan,inner_commit,<zkd_engine::bayer_signer::BayerStreamSigner>::process_block_chunk_major,2504,14,552,294,8,233,3,14,,,,,PUBLIC_ORCHESTRATOR,block orchestrator (udiv/blr only for public thread-pool partition),4ed68a4
+ct_scan,inner_commit,<zkd_engine::bayer_signer::BayerStreamSigner>::process_block_slot_major,2376,11,526,275,8,228,1,14,,,,,PUBLIC_ORCHESTRATOR,block orchestrator (udiv/blr only for public thread-pool partition),4ed68a4
+ct_scan,outer_commit,zkd_engine::signer::fold_inner_into_outer_crt2,688,1,42,23,0,19,0,0,,,,,NO_DIV_NO_INDIRECT,base-256 inner-to-outer CRT2 fold over public kappa/kappa2,4ed68a4
+ct_scan,outer_commit,zkd_engine::signer::fold_blinding_into_outer_crt2,832,0,89,46,0,43,0,0,,,,,NO_DIV_NO_INDIRECT,branchless A4 check + CRT2 outer blinding fold,4ed68a4
+ct_scan,mask_expand,zkd_engine::zk::sample_cam_blinding,216,0,26,12,0,14,0,0,,,,,NO_DIV_NO_INDIRECT,SHAKE256 -> branchless 2-bit A4 blinding expansion,4ed68a4
+dudect,aarch64,limb_split,,,,,,,,,100000,1.6458,1.6814,4.5,PASS,frame=16x16 mean0=18.71 mean1=18.67,4ed68a4
+dudect,aarch64,crt_inner,,,,,,,,,100000,0.0739,1.7753,4.5,PASS,frame=16x16 mean0=746.87 mean1=746.86,4ed68a4
+dudect,aarch64,crt_slot_major,,,,,,,,,100000,-0.3441,1.4916,4.5,PASS,frame=16x16 mean0=1079.05 mean1=1079.11,4ed68a4
+dudect,aarch64,mask_expand,,,,,,,,,100000,1.1994,1.1994,4.5,PASS,frame=16x16 mean0=228.06 mean1=227.99,4ed68a4
+dudect,aarch64,full_commit,,,,,,,,,100000,1.2576,2.2502,4.5,PASS,frame=16x16 mean0=46537.51 mean1=46534.19,4ed68a4

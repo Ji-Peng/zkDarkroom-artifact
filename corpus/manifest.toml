@@ -1,0 +1,63 @@
+# Crop rectangles [x, y, width, height], relative to the visible plane.
+
+[images.pentax_k1_ii]
+visible_size = [4832, 3220]
+cfa = "RGGB"
+bits = 14
+camera = "Pentax K-1 Mark II"
+licence = "CC0-1.0"
+url = "https://raw.pixls.us/getfile.php/7134/nice/Pentax%20-%20K-1%20Mark%20II%20-%2014bit%20(3:2).DNG"
+sha256 = "8ba36273780d810cbd25e847b6bfa2d22861b8bfda486bc81a8b3648f505cbb2"
+crop_4000x3000 = [416, 110, 4000, 3000]
+
+[images.leica_cl]
+visible_size = [6016, 4016]
+cfa = "GBRG"
+bits = 14
+camera = "Leica CL"
+licence = "CC0-1.0"
+url = "https://raw.pixls.us/getfile.php/2489/nice/Leica%20-%20CL%20-%2014bit%2014bit%20uncompressed%20(3:2).DNG"
+sha256 = "1f4cfa565d176d85838d96bd3eb598bbeed719cac8acb9999d5823c527635950"
+crop_4000x3000 = [1008, 508, 4000, 3000]
+
+[images.ricoh_gr_iii]
+visible_size = [6020, 4024]
+cfa = "RGGB"
+bits = 14
+camera = "Ricoh GR III"
+licence = "CC0-1.0"
+url = "https://raw.pixls.us/getfile.php/3115/nice/Ricoh%20-%20GR%20III%20-%2014bit%20(3:2).DNG"
+sha256 = "05513ee72f7cac4165534c9f64995412084f414a033c80c473c79fd94154292e"
+crop_4000x3000 = [1010, 512, 4000, 3000]
+
+[images.pentax_k1]
+visible_size = [7376, 4932]
+cfa = "RGGB"
+bits = 14
+camera = "Pentax K-1"
+licence = "CC0-1.0"
+url = "https://raw.pixls.us/getfile.php/2470/nice/Pentax%20-%20K-1%20-%2014bit%20(3:2).DNG"
+sha256 = "350ad3378e5ed048292640cc3bc3893d5bf4be3d186042161b4384fb1f1aa577"
+crop_4000x3000 = [1688, 966, 4000, 3000]
+
+[images.leica_q2]
+visible_size = [8392, 5632]
+cfa = "GBRG"
+bits = 14
+camera = "Leica Q2"
+licence = "CC0-1.0"
+url = "https://raw.pixls.us/getfile.php/3204/nice/Leica%20-%20Q2%20-%2014bit%2014bit%20uncompressed%20(3:2).DNG"
+sha256 = "a71f98405e9e9c1e4ac0f2d2e6c52d65daae3234fc0a9f6eed2a84ee4ce794ad"
+crop_4000x3000 = [2196, 1316, 4000, 3000]
+crop_6000x5000 = [1196, 316, 6000, 5000]
+
+[images.sigma_fp_l]
+visible_size = [9536, 6344]
+cfa = "RGGB"
+bits = 14
+camera = "Sigma fp L"
+licence = "CC0-1.0"
+url = "https://raw.pixls.us/getfile.php/6949/nice/Sigma%20-%20fp%20L%20-%2014bit%20(3:2).DNG"
+sha256 = "8e7229f28be30bfa45289940eac04194af2b3474f6db286e4fa4070c145a0a70"
+crop_4000x3000 = [2768, 1672, 4000, 3000]
+crop_6000x5000 = [1768, 672, 6000, 5000]

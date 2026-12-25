@@ -1,0 +1,23 @@
+[package]
+name = "zkd-jolt-host"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0 OR MIT"
+
+[features]
+default = ["zk"]
+# Zero-knowledge proofs (BlindFold over Dory); private frames enter as UntrustedAdvice.
+zk = ["jolt-sdk/zk"]
+
+[dependencies]
+guest-dng = { package = "zkd-jolt-guest-dng", path = "../guest-dng" }
+guest-dct = { package = "zkd-jolt-guest-dct", path = "../guest-dct" }
+zkd-jolt-stmt = { path = "../stmt", features = ["std"] }
+zkd-bayer = { path = "../../../crates/bayer" }
+zkd-dng-core = { path = "../../../crates/dng-core" }
+zkd-jpeg-core = { path = "../../../crates/jpeg-core" }
+jolt-sdk = { git = "https://github.com/a16z/jolt", rev = "fe1cc674aa40a6036ff7310ee2344644bb45093a", features = ["host"] }
+jolt-inlines-sha2 = { git = "https://github.com/a16z/jolt", rev = "fe1cc674aa40a6036ff7310ee2344644bb45093a", features = ["host"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

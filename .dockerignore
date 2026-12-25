@@ -1,0 +1,32 @@
+# Build outputs and local results
+target/
+**/target/
+results/csv/
+results/raw/
+results/generated/
+results/quick/
+results/paper-results.*
+repro/latex/*.pdf
+repro/latex/*.aux
+repro/latex/*.log
+repro/latex/*.fdb_latexmk
+repro/latex/*.fls
+repro/latex/*.out
+repro/latex/*.synctex.gz
+
+# Local image corpus
+corpus/raw/
+corpus/**/*.zkdb
+
+# Version control, editor and agent files
+.git
+.gitignore
+.dockerignore
+AGENTS.md
+CLAUDE.md
+.claude/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+.vscode/
+.idea/

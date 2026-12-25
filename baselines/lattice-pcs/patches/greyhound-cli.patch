@@ -1,0 +1,164 @@
+diff --git a/test_greyhound.c b/test_greyhound.c
+index a2799cb..32078df 100644
+--- a/test_greyhound.c
++++ b/test_greyhound.c
+@@ -1,14 +1,24 @@
++#define _POSIX_C_SOURCE 200809L
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <stdint.h>
++#include <string.h>
+ #include <math.h>
+ #include <time.h>
+ #include "malloc.h"
+ #include "randombytes.h"
++#include "data.h"
+ #include "labrador.h"
+ #include "chihuahua.h"
+ #include "pack.h"
+ #include "greyhound.h"
+ 
++static double now_sec(void) {
++  struct timespec ts;
++  clock_gettime(CLOCK_MONOTONIC, &ts);
++  return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
++}
++
+ static int test_polcom(size_t len) {
+   int ret;
+   int64_t x,y;
+@@ -59,10 +69,11 @@ end:
+   return ret;
+ }
+ 
+-static int test_pack(size_t len) {
++static int test_pack(size_t len, int has_seed, uint64_t seed_u64, unsigned int log2_n) {
+   int ret;
+   int64_t x,y;
+-  clock_t t;
++  double t0, commit_s, prove_s, verify_s;
++  size_t comm_bytes, proof_bytes, kappa, kappa1;
+   polz *s;
+   polcomctx ctx = {};
+   polcomprf pi = {};
+@@ -70,8 +81,15 @@ static int test_pack(size_t len) {
+   __attribute__((aligned(16)))
+   uint8_t seed[16];
+ 
+-  printf("Testing Greyhound Pack for degree 2^%.2g\n\n",log2(len << 6));
+-  randombytes(seed,16);
++  printf("Testing Greyhound Pack for degree 2^%.2g\n\n",log2((double)(len << 6)));
++  if(has_seed) {
++    for(size_t i = 0; i < 8; i++) {
++      seed[i] = (uint8_t)((seed_u64 >> (8*i)) & 0xFFu);
++      seed[8 + i] = (uint8_t)(((~seed_u64) >> (8*i)) & 0xFFu);
++    }
++  } else {
++    randombytes(seed,16);
++  }
+   s = _aligned_alloc(64,len*sizeof(polz));
+   polzvec_almostuniform(s,len,seed,0);
+   polzvec_center(s,len);
+@@ -79,17 +97,52 @@ static int test_pack(size_t len) {
+   x = 43;
+   y = polzvec_eval(s,len,x);
+ 
+-  t = clock();
+-  polcom_commit(&ctx,s,len);
+-  t = clock() - t;
+-  printf("Greyhound Pack commit time: %.4fs\n\n",(double)t/CLOCKS_PER_SEC);
++  t0 = now_sec();
++  ret = polcom_commit(&ctx,s,len);
++  commit_s = now_sec() - t0;
++  if(ret) {
++    printf("ERROR: polcom_commit failed: %d\n",ret);
++    free(s);
++    return ret;
++  }
++  kappa = ctx.cpp->kappa;
++  kappa1 = ctx.cpp->kappa1;
++  comm_bytes = kappa1 * N * QBYTES;
++  printf("Greyhound Pack commit time: %.4fs\n\n",commit_s);
+   print_polcomctx_pp(&ctx);
+ 
+-  composite_prove_polcom(&p,&pi,&ctx,x,y);
++  t0 = now_sec();
++  ret = composite_prove_polcom(&p,&pi,&ctx,x,y);
++  prove_s = now_sec() - t0;
++  if(ret) {
++    printf("ERROR: composite_prove_polcom failed: %d\n",ret);
++    free(s);
++    free_polcomctx(&ctx);
++    free_polcomprf(&pi);
++    free_composite(&p);
++    return ret;
++  }
++
++  t0 = now_sec();
+   ret = composite_verify_polcom(&p,&pi);
++  verify_s = now_sec() - t0;
+   if(ret)
+     printf("ERROR: verify_composite_polcom failed: %d\n",ret);
+ 
++  proof_bytes = (size_t)llround(p.size * 1024.0);
++  printf("RESULT system=greyhound variant=plain-q32 log2_n=%u n=%llu commit_s=%.6f prove_s=%.6f verify_s=%.6f proof_bytes=%zu comm_bytes=%zu kappa=%zu kappa1=%zu members=%zu verify_ok=%d\n",
++         log2_n,
++         (unsigned long long)(len << 6),
++         commit_s,
++         prove_s,
++         verify_s,
++         proof_bytes,
++         comm_bytes,
++         kappa,
++         kappa1,
++         p.l,
++         ret == 0 ? 1 : 0);
++
+   free(s);
+   free_polcomctx(&ctx);
+   free_polcomprf(&pi);
+@@ -97,15 +150,39 @@ static int test_pack(size_t len) {
+   return ret;
+ }
+ 
+-int main(void) {
++int main(int argc, char **argv) {
+   int ret;
++  int pack_only = 0;
++  int has_seed = 0;
++  uint64_t seed_u64 = 1;
++  unsigned int log2_n = 25;
+   size_t len;
+ 
+-  len = 1 << 19;
++  for(int i = 1; i < argc; i++) {
++    if(strcmp(argv[i], "--log2-n") == 0 && i + 1 < argc) {
++      log2_n = (unsigned int)strtoul(argv[++i], NULL, 10);
++      pack_only = 1;
++    } else if(strcmp(argv[i], "--seed") == 0 && i + 1 < argc) {
++      seed_u64 = (uint64_t)strtoull(argv[++i], NULL, 10);
++      has_seed = 1;
++    } else if(strcmp(argv[i], "--pack-only") == 0) {
++      pack_only = 1;
++    } else {
++      fprintf(stderr, "Usage: %s [--log2-n <10..34>] [--seed <u64>] [--pack-only]\n", argv[0]);
++      return 2;
++    }
++  }
++  if(log2_n < 10 || log2_n > 34) {
++    fprintf(stderr, "ERROR: --log2-n must be in [10, 34] (got %u)\n", log2_n);
++    return 2;
++  }
++  len = (size_t)1ULL << (log2_n - 6);
+ 
+-  ret = test_polcom(len);
+-  if(ret) goto end;
+-  ret = test_pack(len);
++  if(!pack_only) {
++    ret = test_polcom(len);
++    if(ret) goto end;
++  }
++  ret = test_pack(len, has_seed, seed_u64, log2_n);
+   if(ret) goto end;
+ 
+ end:

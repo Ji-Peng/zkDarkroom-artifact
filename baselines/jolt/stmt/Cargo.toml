@@ -1,0 +1,24 @@
+[package]
+name = "zkd-jolt-stmt"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0 OR MIT"
+description = "Shared no_std Hop 1 (DNG development) and Hop 3 (JPEG DCT) statements for the Jolt zkVM baseline"
+
+[workspace]
+
+[features]
+default = []
+std = ["zkd-dng-core/std", "zkd-jpeg-core/std"]
+
+[dependencies]
+zkd-dng-core = { path = "../../../crates/dng-core", default-features = false }
+zkd-jpeg-core = { path = "../../../crates/jpeg-core", default-features = false }
+
+[dev-dependencies]
+zkd-bayer = { path = "../../../crates/bayer" }
+
+[lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"

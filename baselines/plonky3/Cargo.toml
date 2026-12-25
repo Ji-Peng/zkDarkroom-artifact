@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = ["."]
+
+[package]
+name = "zkd-p3-baseline"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0 OR MIT"
+
+[lib]
+name = "zkd_p3_baseline"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zkd-p3-host"
+path = "src/bin/zkd_p3_host.rs"
+
+[dependencies]
+p3-air = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3" }
+p3-batch-stark = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-challenger = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3" }
+p3-commit = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3" }
+p3-dft = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-field = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-fri = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-baby-bear = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3" }
+p3-lookup = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-matrix = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-merkle-tree = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-poseidon2 = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3" }
+p3-symmetric = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3" }
+p3-uni-stark = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3", features = ["parallel"] }
+p3-util = { git = "https://github.com/Plonky3/Plonky3", rev = "62b250308b405e4a03181f0884d55b504d1657f3" }
+
+zkd-bayer = { path = "../../crates/bayer" }
+zkd-dng-core = { path = "../../crates/dng-core" }
+zkd-jpeg-core = { path = "../../crates/jpeg-core" }
+
+postcard = { version = "1.1", features = ["alloc"] }
+rand = { version = "0.10", features = ["std_rng", "sys_rng"] }
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive"] }
+tracing = "0.1"
+
+[target.'cfg(not(target_env = "msvc"))'.dependencies]
+tikv-jemallocator = "0.6"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

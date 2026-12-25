@@ -1,0 +1,17 @@
+[package]
+name = "zkd-jpeg-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+description = "Exact integer baseline JPEG encoder and coefficient-domain edits for verifiable image pipelines"
+
+[features]
+default = ["std"]
+std = ["dep:jpeg-ref"]
+
+[dependencies]
+jpeg-ref = { path = "../jpeg-ref", optional = true }
+
+[lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"

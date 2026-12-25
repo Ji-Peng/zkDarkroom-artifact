@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain verifier</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 16px; max-width: 46rem; }
+  label { display: block; margin: 0.4rem 0; }
+  pre { background: #f4f4f4; padding: 0.6rem; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Chain verifier</h1>
+<p>Verifies a serialized chain bundle in Web Workers. Serve this directory over HTTP together
+with <code>verifier_wasm.wasm</code>, or pick the files below.</p>
+<label>Verifier module <input id="wasm" type="file" accept=".wasm"></label>
+<label>Bundle <input id="bundle" type="file"></label>
+<label>Workers <input id="workers" value="1,2,4,8"></label>
+<button id="run">Verify</button>
+<pre id="out"></pre>
+<script type="module">
+import { instantiate } from './jobs.mjs';
+import { pool, initPool, loadPool, verifyParallel, defaultParts } from './parallel.mjs';
+
+const out = document.getElementById('out');
+const log = (s) => { out.textContent += s + '\n'; };
+const bytesOf = async (input, url) => input.files[0] ? input.files[0].arrayBuffer() : (await fetch(url)).arrayBuffer();
+const q = new URLSearchParams(location.search);
+if (q.has('workers')) document.getElementById('workers').value = q.get('workers');
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+async function run() {
+  out.textContent = '';
+  const reps = Number(q.get('reps') || 1);
+  const module = await WebAssembly.compile(await bytesOf(document.getElementById('wasm'), q.get('wasm') || 'verifier_wasm.wasm'));
+  const bundle = await bytesOf(document.getElementById('bundle'), q.get('bundle') || 'bundle.bin');
+  const results = { hardwareConcurrency: navigator.hardwareConcurrency, runs: [] };
+  if (q.has('single')) {
+    const v = await instantiate(module);
+    const ts = [];
+    let res;
+    for (let i = 0; i < reps; i++) { const t = performance.now(); res = v.verify(bundle); ts.push(performance.now() - t); }
+    results.single = { accept: res === 1, ms: median(ts) };
+    log(`single thread result=${res === 1 ? 'accept' : 'reject'} ms=${median(ts).toFixed(1)}`);
+  }
+  for (const n of document.getElementById('workers').value.split(',').map(Number)) {
+    const ws = Array.from({ length: n }, () => {
+      const w = new Worker('worker.js', { type: 'module' });
+      const adapter = { postMessage: (m, t) => w.postMessage(m, t), onmessage: null };
+      w.onmessage = (e) => adapter.onmessage && adapter.onmessage(e.data);
+      return { w, adapter };
+    });
+    const slots = pool(ws.map((x) => x.adapter));
+    await initPool(slots, module);
+    const ts = [];
+    let accept = true;
+    let workerMemBytes = [];
+    for (let i = 0; i < reps; i++) {
+      const t = performance.now();
+      if (!(await loadPool(slots, bundle))) { log('bundle does not decode'); accept = false; break; }
+      const r = await verifyParallel(slots, defaultParts(n, slots.hopWeights));
+      ts.push(performance.now() - t);
+      accept = accept && r.accept;
+      workerMemBytes = r.workerMemBytes;
+    }
+    const mb = (b) => (b / (1024 * 1024)).toFixed(1);
+    const totalMem = workerMemBytes.reduce((a, b) => a + b, 0);
+    results.runs.push({ workers: n, accept, ms: median(ts), workerMemBytes });
+    log(`workers=${n} result=${accept ? 'accept' : 'reject'} ms=${median(ts).toFixed(1)} wasm_mem_mb=${mb(totalMem)}[${workerMemBytes.map(mb).join(',')}]`);
+    ws.forEach((x) => x.w.terminate());
+  }
+  window.verifyResults = results;
+}
+document.getElementById('run').onclick = () => run().catch((e) => log(String(e)));
+if (q.has('auto')) run().catch((e) => { log(String(e)); window.verifyResults = { error: String(e) }; });
+</script>
+</body>
+</html>
